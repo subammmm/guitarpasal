@@ -115,6 +115,7 @@ nav a:hover, nav a[aria-current], .site-footer li a:hover { text-decoration: und
   .hero-copy { grid-template-columns: 1fr; justify-items: start; padding-block: 1.5rem; }
   .hero h1 { font-size: clamp(2.5rem, 11.5vw, 4.5rem); }
   .stage { height: 24rem; }
+  .board { left: -22rem; width: calc(100% + 22rem); } /* brings the lit part of the wood under the pick */
   .hero-pick { right: 50%; translate: 50% 0; height: 100%; }
   .picks { grid-template-columns: 1fr; }
   .band-title { padding-block: 3.5rem 2rem; }
