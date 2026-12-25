@@ -44,16 +44,6 @@ export default function Footer() {
           {/* Newsletter & Social Column */}
           <div className="footer-column">
             <h3>Stay Connected</h3>
-            <p>Get updates on new products and exclusive offers.</p>
-            <form className="newsletter-form">
-              <input 
-                type="email" 
-                placeholder="Enter your email" 
-                className="newsletter-input"
-                aria-label="Email for newsletter"
-              />
-              <button type="submit" className="btn">Subscribe</button>
-            </form>
             <div className="social-icons">
               <a 
                 href="https://tiktok.com/@guitarpasal" 

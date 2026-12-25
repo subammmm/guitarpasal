@@ -24,7 +24,7 @@ export default function Blog() {
       author: "Priya Sharma", 
       date: "2025-01-10",
       readTime: "6 min read",
-      image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=80&auto=format&fit=crop",
       category: "Technology",
       featured: true
     },
@@ -57,7 +57,7 @@ export default function Blog() {
       author: "Rajesh Thapa",
       date: "2024-12-20",
       readTime: "10 min read",
-      image: "https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80&auto=format&fit=crop",
+      image: "https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=80&auto=format&fit=crop",
       category: "History",
       featured: false
     },

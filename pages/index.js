@@ -44,7 +44,7 @@ export default function Home() {
   return (
     <Layout
       title="Home"
-      description="Guitar Pasal – Premium LED Guitar Picks from Nepal. Shop high-quality white, purple, and green LED guitar picks. ₨500 each with eSewa, Khalti, and QR payments."
+      description="Guitar Pasal – Premium LED Guitar Picks from Nepal. Shop high-quality white, purple, and green LED guitar picks. A demo shop."
       canonical="https://subammmm.github.io/guitarpasal/"
     >
       {/* Hero Section with Carousel */}
@@ -232,7 +232,7 @@ export default function Home() {
               transition={{ duration: 0.6 }}
             >
               <Image
-                src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=600&q=80&auto=format&fit=crop"
+                src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=600&q=80&auto=format&fit=crop"
                 width={600}
                 height={400}
                 alt="Artisan crafting LED guitar picks in Nepal"

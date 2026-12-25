@@ -54,8 +54,7 @@ export default function Terms() {
               <h2>Ordering and Payment</h2>
               <ul>
                 <li><strong>Order Acceptance:</strong> All orders are subject to acceptance and availability</li>
-                <li><strong>Payment Methods:</strong> We accept eSewa, Khalti, and QR payments through major Nepali banks</li>
-                <li><strong>Payment Processing:</strong> Payment must be completed before order processing begins</li>
+                <li><strong>Payment Methods:</strong> None. This is a demo shop and takes no payment</li>
                 <li><strong>Order Confirmation:</strong> You will receive an email confirmation once your order is accepted</li>
                 <li><strong>Pricing Errors:</strong> We reserve the right to cancel orders if pricing errors occur</li>
                 <li><strong>Taxes:</strong> All applicable taxes are included in the listed price</li>
@@ -147,7 +146,6 @@ export default function Terms() {
             <div className="legal-section">
               <h2>Third-Party Services</h2>
               <ul>
-                <li><strong>Payment Providers:</strong> eSewa and Khalti have their own terms of service</li>
                 <li><strong>Social Media:</strong> Our TikTok presence is subject to TikTok's terms</li>
                 <li><strong>Shipping Partners:</strong> Third-party logistics providers may have additional terms</li>
                 <li><strong>Analytics:</strong> We use third-party analytics services for website improvement</li>

@@ -4,7 +4,7 @@ import Footer from './Footer'
 
 export default function Layout({ children, title, description, canonical }) {
   const pageTitle = title ? `${title} - Guitar Pasal` : 'Guitar Pasal – LED Guitar Picks from Nepal'
-  const pageDescription = description || 'Discover high-quality LED guitar picks in white, purple, and green. Shop now with eSewa, Khalti, and QR payments.'
+  const pageDescription = description || 'Discover high-quality LED guitar picks in white, purple, and green. A demo shop.'
   
   return (
     <>
@@ -18,6 +18,7 @@ export default function Layout({ children, title, description, canonical }) {
       <div className="site-wrapper">
         <Header />
         <main id="main" className="site-main">
+          <p className="demo-note">Demo shop: nothing here is for sale, no payment is taken and nothing is shipped.</p>
           {children}
         </main>
         <Footer />

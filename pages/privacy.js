@@ -40,7 +40,6 @@ export default function Privacy() {
               <ul>
                 <li>Personal information you provide (name, email, phone number)</li>
                 <li>Shipping and billing addresses</li>
-                <li>Payment information (processed securely through our payment partners)</li>
                 <li>Order history and preferences</li>
                 <li>Website usage data and analytics</li>
                 <li>Device information and IP address</li>
@@ -77,7 +76,6 @@ export default function Privacy() {
               <p>We implement appropriate security measures to protect your personal information:</p>
               <ul>
                 <li>SSL encryption for all data transmissions</li>
-                <li>Secure payment processing through trusted providers (eSewa, Khalti)</li>
                 <li>Regular security audits and updates</li>
                 <li>Limited access to personal information on a need-to-know basis</li>
                 <li>Data backup and recovery procedures</li>

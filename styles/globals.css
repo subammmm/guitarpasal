@@ -2293,3 +2293,7 @@ label {
     padding-bottom: 5rem; /* Account for bottom nav */
   }
 }
+
+/* Demo notice */
+.demo-note { position: fixed; inset: auto 0 0; z-index: 50; margin: 0; padding: 0.5rem 1rem; background: #7a1230; color: #fff; text-align: center; font-size: 0.9375rem; }
+body { padding-bottom: 4rem; }

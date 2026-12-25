@@ -61,7 +61,7 @@ export default function About() {
             transition={{ duration: 0.6, delay: 0.2 }}
           >
             <Image
-              src="https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=800&q=80&auto=format&fit=crop"
+              src="https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=800&q=80&auto=format&fit=crop"
               width={800}
               height={600}
               alt="Artisan crafting LED guitar picks in Nepal"
@@ -143,91 +143,6 @@ export default function About() {
                 <p>{feature.description}</p>
               </motion.div>
             ))}
-          </div>
-        </div>
-      </section>
-
-      {/* The Team */}
-      <section className="section team-section">
-        <div className="container">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            Meet Our Team
-          </motion.h2>
-          
-          <div className="team-grid">
-            <motion.div 
-              className="team-member"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-            >
-              <div className="member-image">
-                <Image
-                  src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&q=80&auto=format&fit=crop"
-                  width={300}
-                  height={300}
-                  alt="Founder and CEO"
-                  className="team-img"
-                />
-              </div>
-              <div className="member-info">
-                <h3>Rajesh Thapa</h3>
-                <p className="member-role">Founder & CEO</p>
-                <p>Electronics engineer and music enthusiast who envisioned LED guitar picks for Nepal's musicians.</p>
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              className="team-member"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-            >
-              <div className="member-image">
-                <Image
-                  src="https://images.unsplash.com/photo-1494790108755-2616b612b5bb?w=300&q=80&auto=format&fit=crop"
-                  width={300}
-                  height={300}
-                  alt="Head of Design"
-                  className="team-img"
-                />
-              </div>
-              <div className="member-info">
-                <h3>Priya Sharma</h3>
-                <p className="member-role">Head of Design</p>
-                <p>Industrial designer focused on creating ergonomic and aesthetically pleasing LED guitar picks.</p>
-              </div>
-            </motion.div>
-            
-            <motion.div 
-              className="team-member"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-            >
-              <div className="member-image">
-                <Image
-                  src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=300&q=80&auto=format&fit=crop"
-                  width={300}
-                  height={300}
-                  alt="Master Craftsman"
-                  className="team-img"
-                />
-              </div>
-              <div className="member-info">
-                <h3>Krishna Basnet</h3>
-                <p className="member-role">Master Craftsman</p>
-                <p>Traditional artisan with 20+ years experience, specializing in precision crafting of guitar accessories.</p>
-              </div>
-            </motion.div>
           </div>
         </div>
       </section>
