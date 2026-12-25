@@ -5,14 +5,14 @@ export default function Document() {
     <Html lang="en">
       <Head>
         {/* SEO Meta Tags */}
-        <meta name="description" content="Guitar Pasal – Premium LED Guitar Picks from Nepal. Shop high-quality white, purple, and green LED guitar picks. ₨500 each with eSewa, Khalti, and QR payments." />
-        <meta name="keywords" content="LED guitar picks, Nepal, guitar accessories, music, LED picks, eSewa, Khalti, guitar pasal" />
+        <meta name="description" content="Guitar Pasal – Premium LED Guitar Picks from Nepal. Shop high-quality white, purple, and green LED guitar picks. A demo shop." />
+        <meta name="keywords" content="LED guitar picks, Nepal, guitar accessories, music, LED picks, guitar pasal" />
         <meta name="author" content="Guitar Pasal" />
         <meta name="robots" content="index, follow" />
         
         {/* OpenGraph Tags */}
         <meta property="og:title" content="Guitar Pasal – LED Guitar Picks Nepal" />
-        <meta property="og:description" content="Discover high-quality LED guitar picks in white, purple, and green. Shop now with eSewa, Khalti, and QR payments." />
+        <meta property="og:description" content="Discover high-quality LED guitar picks in white, purple, and green. A demo shop." />
         <meta property="og:type" content="website" />
         <meta property="og:url" content="https://subammmm.github.io/guitarpasal/" />
         <meta property="og:image" content="https://subammmm.github.io/guitarpasal/images/og-image.jpg" />

@@ -39,7 +39,7 @@ export const products = [
     name: 'LED Guitar Pick - Green',
     color: 'Green',
     price: 500,
-    image: 'https://images.unsplash.com/photo-1518709268805-4e9042af2176?w=400&h=400&auto=format&fit=crop',
+    image: 'https://images.unsplash.com/photo-1510915361894-db8b60106cb1?w=400&h=400&auto=format&fit=crop',
     description: 'Brilliant green LED with exceptional visibility. Perfect for both studio and live performances.',
     features: [
       'Brilliant green LED',

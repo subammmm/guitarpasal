@@ -205,77 +205,15 @@ class GuitarPasalCart {
   }
 
   /**
-   * Process checkout with Nepali payment options
+   * End of the demo: there is no payment and no order
    */
   checkout() {
     if (this.cart.length === 0) {
-      alert('Your cart is empty!');
+      alert('Your cart is empty.');
       return;
     }
 
-    const total = this.getCartTotal();
-    const itemCount = this.getCartCount();
-    
-    // Show checkout options
-    const paymentMethod = prompt(`Order Summary:
-- ${itemCount} item(s)
-- Total: ₨${total}
-
-Choose payment method:
-1. eSewa
-2. Khalti  
-3. QR Bank Transfer
-
-Enter 1, 2, or 3:`);
-
-    switch(paymentMethod) {
-      case '1':
-        this.processESewa(total);
-        break;
-      case '2':
-        this.processKhalti(total);
-        break;
-      case '3':
-        this.processQRPayment(total);
-        break;
-      default:
-        alert('Invalid payment method selected.');
-        return;
-    }
-  }
-
-  /**
-   * Process eSewa payment
-   */
-  processESewa(total) {
-    alert(`Redirecting to eSewa for payment of ₨${total}...\n\nNote: This is a demo. In production, this would redirect to eSewa gateway.`);
-    this.completeOrder();
-  }
-
-  /**
-   * Process Khalti payment  
-   */
-  processKhalti(total) {
-    alert(`Initializing Khalti payment for ₨${total}...\n\nNote: This is a demo. In production, this would use Khalti SDK.`);
-    this.completeOrder();
-  }
-
-  /**
-   * Process QR bank payment
-   */
-  processQRPayment(total) {
-    const qrData = `Bank: Nabil Bank\nAccount: 0123456789\nAmount: ₨${total}\nReference: GP${Date.now()}`;
-    alert(`QR Payment Details:\n\n${qrData}\n\nScan the QR code to complete payment.\n\nNote: This is a demo. In production, a QR code would be generated.`);
-    this.completeOrder();
-  }
-
-  /**
-   * Complete order after successful payment
-   */
-  completeOrder() {
-    alert(`Thank you for shopping at Guitar Pasal!\n\nYour LED guitar picks will be shipped within 2-3 business days.\n\nOrder confirmation will be sent to your email.`);
-    
-    // Clear cart after successful checkout
+    alert(`Your demo total is ₨${this.getCartTotal()}.\n\nThis is a demo shop, so the order ends here. No payment is taken and nothing is shipped.`);
     this.clearCart();
     this.toggleCart();
   }
@@ -369,23 +307,12 @@ document.addEventListener('DOMContentLoaded', () => {
   // Create global cart instance
   window.cart = new GuitarPasalCart();
 
-  // Mobile navigation toggle (if needed)
-  const navToggle = document.querySelector('.nav-toggle');
-  const primaryNav = document.querySelector('.primary-nav');
-  
-  if (navToggle && primaryNav) {
-    navToggle.addEventListener('click', () => {
-      const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-      navToggle.setAttribute('aria-expanded', !isExpanded);
-      primaryNav.style.display = isExpanded ? 'none' : 'block';
-    });
-  }
-
   // Smooth scroll for internal links
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
       e.preventDefault();
-      const target = document.querySelector(this.getAttribute('href'));
+      const href = this.getAttribute('href');
+      const target = href.length > 1 && document.querySelector(href); // a bare "#" is not a valid selector
       if (target) {
         target.scrollIntoView({
           behavior: 'smooth',

@@ -196,15 +196,6 @@ export default function Cart() {
                     Proceed to Checkout
                   </Link>
                 </div>
-                
-                <div className="payment-methods">
-                  <p>We Accept:</p>
-                  <div className="payment-icons">
-                    <div className="payment-icon">eSewa</div>
-                    <div className="payment-icon">Khalti</div>
-                    <div className="payment-icon">QR Pay</div>
-                  </div>
-                </div>
               </div>
             </motion.div>
           </div>
