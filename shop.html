@@ -1,166 +1,118 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <title>Shop - Guitar Pasal LED Guitar Picks</title>
-  <meta name="description" content="Shop premium LED guitar picks from Guitar Pasal. White, Purple, and Green LED picks at ₨500 each. Free shipping across Nepal." />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <link rel="canonical" href="https://subammmm.github.io/guitarpasal/shop.html" />
-  <meta name="theme-color" content="#ffffff" />
-  <meta name="color-scheme" content="light only" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="style.css" />
+  <meta charset="utf-8">
+  <title>Shop | Guitar Pasal</title>
+  <meta name="description" content="LED guitar picks in white, purple and green. A demo shop, so nothing is for sale.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="canonical" href="https://subammmm.github.io/guitarpasal/shop.html">
+  <meta name="theme-color" content="#1d110b">
+  <meta property="og:title" content="Shop | Guitar Pasal">
+  <meta property="og:description" content="LED guitar picks in white, purple and green. A demo shop, so nothing is for sale.">
+  <meta property="og:url" content="https://subammmm.github.io/guitarpasal/shop.html">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://subammmm.github.io/guitarpasal/public/images/og.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
-  <aside class="demo-note" aria-label="Notice">Demo shop: nothing here is for sale, no payment is taken and nothing is shipped.</aside>
-
   <header class="site-header">
-    <div class="container header-inner">
-      <a class="logo" href="index.html" aria-label="Guitar Pasal Home">Guitar Pasal</a>
-
-      <button class="nav-toggle" aria-label="Toggle menu" aria-controls="primary-nav" aria-expanded="false">
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-        <span class="nav-toggle-bar" aria-hidden="true"></span>
-      </button>
-
-      <nav id="primary-nav" class="primary-nav" aria-label="Primary">
-        <ul>
-          <li><a href="index.html">Home</a></li>
-          <li><a href="shop.html" aria-current="page">Shop</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li>
-            <a href="#" class="cart-link" id="view-cart">
-              <span class="visually-hidden">Shopping cart, items:</span>
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="9" cy="21" r="1"></circle>
-                <circle cx="20" cy="21" r="1"></circle>
-                <path d="m1 1 4 4 7 10h9l2-6H6"></path>
-              </svg>
-              <span class="cart-badge" id="cart-count">0</span>
-            </a>
-          </li>
-        </ul>
-      </nav>
+    <p class="demo-note">Demo shop: nothing here is for sale, no payment is taken and nothing is shipped.</p>
+    <div class="wrap header-row">
+      <a class="logo" href="index.html">Guitar Pasal</a>
+      <nav aria-label="Main"><ul><li><a href="index.html">Home</a></li><li><a href="shop.html" aria-current="page">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul></nav>
+      <button class="cart-button" id="open-cart" type="button">Cart <span id="cart-count">0</span></button>
     </div>
   </header>
-
   <main id="main">
-    <!-- Hero Section -->
-    <section class="hero">
-      <div class="container hero-inner">
-        <div class="hero-copy">
-          <h1>Our Collection</h1>
-          <p class="tagline">3 Unique LED Picks</p>
+    <div class="page-head"><div class="wrap"><h1>Pick a colour</h1><p>Each one is Rs 500 in the demo.</p></div></div>
+    <ul class="picks">
+      <li class="pick-panel" data-led="white">
+        <svg class="pick" viewBox="-60 -60 320 340" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="glow-white" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--led)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--led)" stop-opacity=".28"/><stop offset="1" stop-color="var(--led)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="body-white" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="var(--led)"/><stop offset="1" stop-color="var(--led-deep)"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="105" rx="158" ry="168" fill="url(#glow-white)"/>
+        <path d="M100 6C152 6 194 20 194 58 194 112 132 216 100 216S6 112 6 58C6 20 48 6 100 6Z" fill="url(#body-white)"/>
+        <path d="M100 6C152 6 194 20 194 58c0 6-.4 12-1.200 18C186 40 148 26 100 26S14 40 7.200 76C6.400 70 6 64 6 58 6 20 48 6 100 6Z" fill="#fff" opacity=".55"/>
+        <path d="M100 122v34M74 96H48v26M126 96h26v26" fill="none" stroke="#1d110b" stroke-width="3" opacity=".55"/>
+        <circle cx="100" cy="92" r="30" fill="#1d110b" opacity=".16"/><circle cx="100" cy="92" r="15" fill="#fff"/>
+        <path d="M93 160h14v10H93z" fill="#1d110b" opacity=".6"/>
+      </svg>
+        <div>
+          <h2>White</h2>
+          <p>A warm white, close to lamplight. The easiest colour to see your strings by.</p>
+          <p class="price">Rs 500</p>
+          <button class="button" type="button" data-add="white">Add white to cart</button>
         </div>
-      </div>
-    </section>
-
-    <!-- Products Section -->
-    <section class="section" id="products">
-      <div class="container">
-        <div class="products-grid">
-          <!-- LED Guitar Pick - White -->
-          <article class="product-card" data-product="led-pick-white">
-            <figure class="product-media">
-              <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80&auto=format&fit=crop"
-                   width="400" height="400" alt="LED Guitar Pick - White" loading="lazy" decoding="async">
-            </figure>
-            <div class="product-info">
-              <h2 class="product-name">LED Guitar Pick - White</h2>
-              <p class="product-description">Bright white LED illumination for dark stages. Perfect for acoustic and electric guitars.</p>
-              <p class="product-price">₨500</p>
-              <button class="btn btn-add-to-cart" data-name="LED Guitar Pick - White" data-price="500">Add to Cart</button>
-            </div>
-          </article>
-
-          <!-- LED Guitar Pick - Purple -->
-          <article class="product-card" data-product="led-pick-purple">
-            <figure class="product-media">
-              <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80&auto=format&fit=crop"
-                   width="400" height="400" alt="LED Guitar Pick - Purple" loading="lazy" decoding="async">
-            </figure>
-            <div class="product-info">
-              <h2 class="product-name">LED Guitar Pick - Purple</h2>
-              <p class="product-description">Cool purple glow for unique performances. Stand out on stage with vibrant purple light.</p>
-              <p class="product-price">₨500</p>
-              <button class="btn btn-add-to-cart" data-name="LED Guitar Pick - Purple" data-price="500">Add to Cart</button>
-            </div>
-          </article>
-
-          <!-- LED Guitar Pick - Green -->
-          <article class="product-card" data-product="led-pick-green">
-            <figure class="product-media">
-              <img src="https://images.unsplash.com/photo-1493225457124-a3eb161ffa5f?w=800&q=80&auto=format&fit=crop"
-                   width="400" height="400" alt="LED Guitar Pick - Green" loading="lazy" decoding="async">
-            </figure>
-            <div class="product-info">
-              <h2 class="product-name">LED Guitar Pick - Green</h2>
-              <p class="product-description">Vibrant green light for energetic shows. High-visibility LED perfect for live performances.</p>
-              <p class="product-price">₨500</p>
-              <button class="btn btn-add-to-cart" data-name="LED Guitar Pick - Green" data-price="500">Add to Cart</button>
-            </div>
-          </article>
+      </li>
+      <li class="pick-panel" data-led="purple">
+        <svg class="pick" viewBox="-60 -60 320 340" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="glow-purple" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--led)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--led)" stop-opacity=".28"/><stop offset="1" stop-color="var(--led)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="body-purple" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="var(--led)"/><stop offset="1" stop-color="var(--led-deep)"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="105" rx="158" ry="168" fill="url(#glow-purple)"/>
+        <path d="M100 6C152 6 194 20 194 58 194 112 132 216 100 216S6 112 6 58C6 20 48 6 100 6Z" fill="url(#body-purple)"/>
+        <path d="M100 6C152 6 194 20 194 58c0 6-.4 12-1.200 18C186 40 148 26 100 26S14 40 7.200 76C6.400 70 6 64 6 58 6 20 48 6 100 6Z" fill="#fff" opacity=".55"/>
+        <path d="M100 122v34M74 96H48v26M126 96h26v26" fill="none" stroke="#1d110b" stroke-width="3" opacity=".55"/>
+        <circle cx="100" cy="92" r="30" fill="#1d110b" opacity=".16"/><circle cx="100" cy="92" r="15" fill="#fff"/>
+        <path d="M93 160h14v10H93z" fill="#1d110b" opacity=".6"/>
+      </svg>
+        <div>
+          <h2>Purple</h2>
+          <p>A deep stage purple, for when you want the front row to notice your right hand.</p>
+          <p class="price">Rs 500</p>
+          <button class="button" type="button" data-add="purple">Add purple to cart</button>
         </div>
-      </div>
-    </section>
-
-    <!-- Features Section -->
-    <section class="section features-section">
-      <div class="container">
-        <h2 class="section-title">Why Choose Our LED Picks?</h2>
-        <div class="features-grid">
-          <div class="feature">
-            <h3>Long Battery Life</h3>
-            <p>Each LED pick features a long-lasting battery that provides hours of continuous illumination during your performances.</p>
-          </div>
-          <div class="feature">
-            <h3>Durable Construction</h3>
-            <p>Made from high-quality materials that withstand heavy playing while maintaining perfect grip and comfort.</p>
-          </div>
-          <div class="feature">
-            <h3>Bright Illumination</h3>
-            <p>Ultra-bright LEDs ensure your pick is visible even in the darkest venues, helping you never miss a beat.</p>
-          </div>
+      </li>
+      <li class="pick-panel" data-led="green">
+        <svg class="pick" viewBox="-60 -60 320 340" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="glow-green" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="var(--led)" stop-opacity=".75"/><stop offset=".45" stop-color="var(--led)" stop-opacity=".28"/><stop offset="1" stop-color="var(--led)" stop-opacity="0"/></radialGradient>
+          <radialGradient id="body-green" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="#fff"/><stop offset=".22" stop-color="var(--led)"/><stop offset="1" stop-color="var(--led-deep)"/></radialGradient>
+        </defs>
+        <ellipse cx="100" cy="105" rx="158" ry="168" fill="url(#glow-green)"/>
+        <path d="M100 6C152 6 194 20 194 58 194 112 132 216 100 216S6 112 6 58C6 20 48 6 100 6Z" fill="url(#body-green)"/>
+        <path d="M100 6C152 6 194 20 194 58c0 6-.4 12-1.200 18C186 40 148 26 100 26S14 40 7.200 76C6.400 70 6 64 6 58 6 20 48 6 100 6Z" fill="#fff" opacity=".55"/>
+        <path d="M100 122v34M74 96H48v26M126 96h26v26" fill="none" stroke="#1d110b" stroke-width="3" opacity=".55"/>
+        <circle cx="100" cy="92" r="30" fill="#1d110b" opacity=".16"/><circle cx="100" cy="92" r="15" fill="#fff"/>
+        <path d="M93 160h14v10H93z" fill="#1d110b" opacity=".6"/>
+      </svg>
+        <div>
+          <h2>Green</h2>
+          <p>A bright green that shows up from the back of a dark room.</p>
+          <p class="price">Rs 500</p>
+          <button class="button" type="button" data-add="green">Add green to cart</button>
         </div>
-      </div>
-    </section>
+      </li>
+    </ul>
   </main>
-
-  <!-- Cart Sidebar -->
-  <aside id="cart-sidebar" class="cart-sidebar" aria-label="Shopping cart">
-    <div class="cart-content">
-      <div class="cart-header">
-        <h2>Shopping Cart</h2>
-        <button id="close-cart" class="close-btn" aria-label="Close cart">&times;</button>
-      </div>
-      <div id="cart-items" class="cart-items">
-        <p class="empty-cart">Your cart is empty</p>
-      </div>
-      <div class="cart-total">
-        <strong>Total: ₨<span id="cart-total">0</span></strong>
-      </div>
-      <div class="cart-actions">
-        <button id="checkout-btn" class="btn">Checkout</button>
-        <button id="clear-cart" class="btn btn-secondary">Clear Cart</button>
-      </div>
-    </div>
-  </aside>
-
   <footer class="site-footer">
-    <div class="container footer-inner">
-      <p>&copy; 2025 Guitar Pasal, Nepal</p>
-      <nav aria-label="Social">
-        <ul class="social-links">
-          <li><a href="/privacy" aria-label="Privacy Policy">Privacy</a></li>
-          <li><a href="/terms" aria-label="Terms of Service">Terms</a></li>
-        </ul>
-      </nav>
+    <div class="wrap">
+      <p class="logo">Guitar Pasal</p>
+      <ul><li><a href="index.html">Home</a></li><li><a href="shop.html" aria-current="page">Shop</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
+      <p>A demo shop from Nepal. <a href="https://github.com/subammmm/guitarpasal">Source on GitHub</a></p>
     </div>
   </footer>
-
-  <script src="script.js" defer></script>
+  <dialog id="cart" class="cart" aria-labelledby="cart-title">
+    <div class="cart-head"><h2 id="cart-title">Your cart</h2><button id="close-cart" type="button">Close</button></div>
+    <ul id="cart-items"></ul>
+    <p id="cart-empty">Nothing in here yet. <a href="shop.html">Pick a colour</a>.</p>
+    <div id="cart-foot">
+      <p class="cart-total">Total <span id="cart-total">Rs 0</span></p>
+      <button class="button" id="checkout" type="button">Finish the demo</button>
+      <button class="text-button" id="clear-cart" type="button">Empty the cart</button>
+    </div>
+    <p id="cart-done" hidden>That is the end of the demo. No order was made and nothing was paid.</p>
+  </dialog>
+  <p class="toast" id="toast" role="status"></p>
 </body>
 </html>
