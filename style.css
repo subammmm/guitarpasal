@@ -4,7 +4,7 @@
 :root {
   --color-background: #FFFFFF; /* Pure white background */
   --color-text: #000000; /* Pure black text */
-  --color-gray: #9C9C9C; /* Gray accents for subtext/prices */
+  --color-gray: #666666; /* Gray accents for subtext/prices */
   --color-white-pick: #FFFFFF; /* White LED pick color */
   --color-purple-pick: #800080; /* Purple LED pick color */
   --color-green-pick: #008000; /* Green LED pick color */
@@ -393,7 +393,7 @@ body, p {
   border-bottom: 1px solid var(--color-border);
 }
 
-.cart-header h3 {
+.cart-header h2 {
   color: var(--color-text);
   font-size: var(--font-size-h2);
 }
@@ -1070,3 +1070,9 @@ body { padding-bottom: 4rem; }
 @media (max-width: 480px) {
   .container { padding: 0 1.25rem; }
 }
+
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.nav-toggle, .close-btn { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 32px; }
+.site-footer ul { gap: 1rem; }
+.footer-inner > p { color: #b8b8b8; }
