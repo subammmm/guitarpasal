@@ -1,343 +1,149 @@
-/**
- * Guitar Pasal E-commerce Cart System - Updated for NPR currency and new design
- * Handles adding/removing items, cart display, and checkout with Nepali payment options
- */
+// Guitar Pasal demo: the light, the strings and the cart. Nothing is sent anywhere.
+const PRICE = 500;
+const NAMES = { white: 'White LED pick', purple: 'Purple LED pick', green: 'Green LED pick' };
+const $ = (selector) => document.querySelector(selector);
 
-class GuitarPasalCart {
-  constructor() {
-    this.cart = [];
-    this.isCartOpen = false;
-    
-    // Initialize event listeners
-    this.initEventListeners();
-    
-    // Load cart from localStorage if available
-    this.loadCart();
-    
-    // Update cart display
-    this.updateCartDisplay();
+const store = {
+  get(key) {
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  },
+  set(key, value) {
+    try { localStorage.setItem(key, JSON.stringify(value)); } catch { /* private window: it lasts for this page only */ }
+  },
+};
+
+// Light
+function setLight(colour) {
+  if (!Object.hasOwn(NAMES, colour)) return;
+  document.documentElement.dataset.led = colour;
+  document.querySelectorAll('[data-light]').forEach((button) => {
+    button.setAttribute('aria-pressed', String(button.dataset.light === colour));
+  });
+}
+setLight(store.get('guitarPasalLight') ?? 'white');
+document.querySelectorAll('[data-light]').forEach((button) => button.addEventListener('click', () => {
+  setLight(button.dataset.light);
+  store.set('guitarPasalLight', button.dataset.light);
+}));
+
+// Strings: standard tuning, low E first. Each pluck is a burst of noise that decays (Karplus-Strong).
+const TUNING = [82.41, 110, 146.83, 196, 246.94, 329.63];
+const strings = [...document.querySelectorAll('.string')];
+const sounds = [];
+let audio;
+
+function pluckSound(frequency) {
+  const period = Math.round(audio.sampleRate / frequency);
+  const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let i = 0; i < data.length; i += 1) {
+    data[i] = i < period ? Math.random() - 0.5 : 0.498 * (data[i - period] + data[i - period + 1]);
   }
-
-  /**
-   * Initialize all event listeners
-   */
-  initEventListeners() {
-    // Add to cart buttons - updated class name
-    document.addEventListener('click', (e) => {
-      if (e.target.classList.contains('btn-add-to-cart')) {
-        const name = e.target.getAttribute('data-name');
-        const price = parseFloat(e.target.getAttribute('data-price'));
-        this.addToCart(name, price);
-      }
-    });
-
-    // View cart button
-    const viewCartBtn = document.getElementById('view-cart');
-    if (viewCartBtn) {
-      viewCartBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        this.toggleCart();
-      });
-    }
-
-    // Close cart button
-    const closeCartBtn = document.getElementById('close-cart');
-    if (closeCartBtn) {
-      closeCartBtn.addEventListener('click', () => this.toggleCart());
-    }
-
-    // Checkout button
-    const checkoutBtn = document.getElementById('checkout-btn');
-    if (checkoutBtn) {
-      checkoutBtn.addEventListener('click', () => this.checkout());
-    }
-
-    // Clear cart button
-    const clearCartBtn = document.getElementById('clear-cart');
-    if (clearCartBtn) {
-      clearCartBtn.addEventListener('click', () => this.clearCart());
-    }
-
-    // Close cart when clicking outside
-    document.addEventListener('click', (e) => {
-      const cartSidebar = document.getElementById('cart-sidebar');
-      const viewCartBtn = document.getElementById('view-cart');
-      
-      if (this.isCartOpen && 
-          !cartSidebar.contains(e.target) && 
-          !viewCartBtn.contains(e.target)) {
-        this.toggleCart();
-      }
-    });
-
-    // Mobile navigation toggle
-    const navToggle = document.querySelector('.nav-toggle');
-    const primaryNav = document.querySelector('.primary-nav');
-    
-    if (navToggle && primaryNav) {
-      navToggle.addEventListener('click', () => {
-        primaryNav.classList.toggle('open');
-        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
-        navToggle.setAttribute('aria-expanded', !isExpanded);
-      });
-    }
-  }
-
-  /**
-   * Add item to cart
-   * @param {string} name - Product name
-   * @param {number} price - Product price
-   */
-  addToCart(name, price) {
-    // Check if item already exists in cart
-    const existingItem = this.cart.find(item => item.name === name);
-    
-    if (existingItem) {
-      existingItem.quantity += 1;
-    } else {
-      this.cart.push({
-        id: Date.now(), // Simple ID generation
-        name: name,
-        price: price,
-        quantity: 1
-      });
-    }
-
-    this.saveCart();
-    this.updateCartDisplay();
-    this.showAddToCartFeedback(name);
-  }
-
-  /**
-   * Remove item from cart
-   * @param {number} id - Item ID
-   */
-  removeFromCart(id) {
-    this.cart = this.cart.filter(item => item.id !== id);
-    this.saveCart();
-    this.updateCartDisplay();
-  }
-
-  /**
-   * Update item quantity
-   * @param {number} id - Item ID
-   * @param {number} newQuantity - New quantity
-   */
-  updateQuantity(id, newQuantity) {
-    const item = this.cart.find(item => item.id === id);
-    if (item) {
-      if (newQuantity <= 0) {
-        this.removeFromCart(id);
-      } else {
-        item.quantity = newQuantity;
-        this.saveCart();
-        this.updateCartDisplay();
-      }
-    }
-  }
-
-  /**
-   * Get cart total
-   * @returns {number} Total price
-   */
-  getCartTotal() {
-    return this.cart.reduce((total, item) => total + (item.price * item.quantity), 0);
-  }
-
-  /**
-   * Get total item count
-   * @returns {number} Total items
-   */
-  getCartCount() {
-    return this.cart.reduce((count, item) => count + item.quantity, 0);
-  }
-
-  /**
-   * Update cart display in UI
-   */
-  updateCartDisplay() {
-    const cartCount = document.getElementById('cart-count');
-    const cartItems = document.getElementById('cart-items');
-    const cartTotal = document.getElementById('cart-total');
-
-    // Update cart count
-    if (cartCount) {
-      cartCount.textContent = this.getCartCount();
-    }
-
-    // Update cart total - NPR currency
-    if (cartTotal) {
-      cartTotal.textContent = this.getCartTotal().toFixed(0); // No decimals for NPR
-    }
-
-    // Update cart items
-    if (cartItems) {
-      if (this.cart.length === 0) {
-        cartItems.innerHTML = '<p class="empty-cart">Your cart is empty</p>';
-      } else {
-        cartItems.innerHTML = this.cart.map(item => `
-          <div class="cart-item" data-id="${item.id}">
-            <div class="cart-item-info">
-              <h4>${item.name}</h4>
-              <p>₨${item.price} each</p>
-            </div>
-            <div class="cart-item-controls">
-              <button class="quantity-btn" onclick="cart.updateQuantity(${item.id}, ${item.quantity - 1})">-</button>
-              <span class="quantity">${item.quantity}</span>
-              <button class="quantity-btn" onclick="cart.updateQuantity(${item.id}, ${item.quantity + 1})">+</button>
-              <button class="remove-btn" onclick="cart.removeFromCart(${item.id})">×</button>
-            </div>
-          </div>
-        `).join('');
-      }
-    }
-  }
-
-  /**
-   * Toggle cart sidebar visibility
-   */
-  toggleCart() {
-    const cartSidebar = document.getElementById('cart-sidebar');
-    if (cartSidebar) {
-      this.isCartOpen = !this.isCartOpen;
-      cartSidebar.classList.toggle('open');
-    }
-  }
-
-  /**
-   * End of the demo: there is no payment and no order
-   */
-  checkout() {
-    if (this.cart.length === 0) {
-      alert('Your cart is empty.');
-      return;
-    }
-
-    alert(`Your demo total is ₨${this.getCartTotal()}.\n\nThis is a demo shop, so the order ends here. No payment is taken and nothing is shipped.`);
-    this.clearCart();
-    this.toggleCart();
-  }
-
-  /**
-   * Clear all items from cart
-   */
-  clearCart() {
-    this.cart = [];
-    this.saveCart();
-    this.updateCartDisplay();
-  }
-
-  /**
-   * Save cart to localStorage
-   */
-  saveCart() {
-    try {
-      localStorage.setItem('guitarPasalCart', JSON.stringify(this.cart));
-    } catch (e) {
-      console.warn('Could not save cart to localStorage:', e);
-    }
-  }
-
-  /**
-   * Load cart from localStorage
-   */
-  loadCart() {
-    try {
-      const saved = localStorage.getItem('guitarPasalCart');
-      if (saved) {
-        this.cart = JSON.parse(saved);
-      }
-    } catch (e) {
-      console.warn('Could not load cart from localStorage:', e);
-      this.cart = [];
-    }
-  }
-
-  /**
-   * Show feedback when item is added to cart
-   * @param {string} itemName - Name of added item
-   */
-  showAddToCartFeedback(itemName) {
-    // Create temporary feedback element
-    const feedback = document.createElement('div');
-    feedback.textContent = `✓ ${itemName} added to cart!`;
-    feedback.style.cssText = `
-      position: fixed;
-      top: 20px;
-      right: 20px;
-      background: #00b140;
-      color: white;
-      padding: 12px 20px;
-      border-radius: 5px;
-      z-index: 1000;
-      font-weight: bold;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-      animation: slideIn 0.3s ease;
-    `;
-
-    // Add slide in animation
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideIn {
-        from { transform: translateX(100%); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-      }
-    `;
-    document.head.appendChild(style);
-
-    document.body.appendChild(feedback);
-
-    // Remove feedback after 3 seconds
-    setTimeout(() => {
-      feedback.style.animation = 'slideIn 0.3s ease reverse';
-      setTimeout(() => {
-        if (feedback.parentNode) {
-          feedback.parentNode.removeChild(feedback);
-        }
-        if (style.parentNode) {
-          style.parentNode.removeChild(style);
-        }
-      }, 300);
-    }, 3000);
-  }
+  return buffer;
 }
 
-// Initialize cart when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-  // Create global cart instance
-  window.cart = new GuitarPasalCart();
+function shake(index) {
+  strings[index].classList.remove('ringing');
+  void strings[index].getBoundingClientRect(); // restarts the animation
+  strings[index].classList.add('ringing');
+}
 
-  // Smooth scroll for internal links
-  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-    anchor.addEventListener('click', function (e) {
-      e.preventDefault();
-      const href = this.getAttribute('href');
-      const target = href.length > 1 && document.querySelector(href); // a bare "#" is not a valid selector
-      if (target) {
-        target.scrollIntoView({
-          behavior: 'smooth',
-          block: 'start'
-        });
-      }
-    });
-  });
+function pluck(index, delay = 0) {
+  setTimeout(() => shake(index), delay * 1000);
+  const AudioContext = window.AudioContext ?? window.webkitAudioContext;
+  if (!AudioContext) return;
+  audio ??= new AudioContext();
+  audio.resume();
+  sounds[index] ??= pluckSound(TUNING[index]);
+  const source = new AudioBufferSourceNode(audio, { buffer: sounds[index] });
+  source.connect(new GainNode(audio, { gain: 0.5 })).connect(audio.destination);
+  source.start(audio.currentTime + delay);
+}
 
-  // Add loading states to buttons
-  document.querySelectorAll('.add-to-cart').forEach(button => {
-    button.addEventListener('click', function() {
-      const originalText = this.textContent;
-      this.textContent = 'Adding...';
-      this.disabled = true;
-      
-      setTimeout(() => {
-        this.textContent = originalText;
-        this.disabled = false;
-      }, 500);
-    });
-  });
+strings.forEach((string, index) => {
+  string.addEventListener('click', () => pluck(index));
+  string.addEventListener('pointerenter', () => shake(index));
+});
+$('#strum')?.addEventListener('click', () => {
+  strings.forEach((_, index) => pluck(index, index * 0.045));
+  const stage = $('.stage');
+  stage.classList.add('strumming');
+  setTimeout(() => stage.classList.remove('strumming'), 320);
 });
 
-// Export for potential module use
-if (typeof module !== 'undefined' && module.exports) {
-  module.exports = GuitarPasalCart;
+// Cart: { white: 2, green: 1 }
+const dialog = $('#cart');
+const cart = {};
+const saved = store.get('guitarPasalPicks');
+for (const id of Object.keys(NAMES)) {
+  if (Number.isInteger(saved?.[id]) && saved[id] > 0) cart[id] = Math.min(saved[id], 99);
 }
+
+function change(id, by) {
+  cart[id] = Math.min((cart[id] ?? 0) + by, 99);
+  if (cart[id] <= 0) delete cart[id];
+  store.set('guitarPasalPicks', cart);
+  render();
+}
+
+function stepButton(id, by, label) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = by > 0 ? '+' : '−';
+  button.setAttribute('aria-label', label);
+  button.addEventListener('click', () => {
+    change(id, by);
+    // The list was redrawn, so put the focus back where it was
+    const again = dialog.querySelector(`[data-id="${id}"] button:${by > 0 ? 'last' : 'first'}-child`);
+    (again ?? $('#close-cart')).focus();
+  });
+  return button;
+}
+
+function render() {
+  const ids = Object.keys(NAMES).filter((id) => cart[id]);
+  const count = ids.reduce((sum, id) => sum + cart[id], 0);
+  $('#cart-count').textContent = count;
+  $('#cart-items').replaceChildren(...ids.map((id) => {
+    const row = document.createElement('li');
+    row.dataset.id = id;
+    const name = document.createElement('strong');
+    name.textContent = NAMES[id];
+    const quantity = document.createElement('div');
+    quantity.className = 'quantity';
+    const amount = document.createElement('span');
+    amount.textContent = cart[id];
+    quantity.append(stepButton(id, -1, `One less: ${NAMES[id]}`), amount, stepButton(id, 1, `One more: ${NAMES[id]}`));
+    row.append(name, quantity);
+    return row;
+  }));
+  $('#cart-total').textContent = `Rs ${(count * PRICE).toLocaleString('en-IN')}`;
+  $('#cart-empty').hidden = count > 0;
+  $('#cart-foot').hidden = count === 0;
+  $('#cart-done').hidden = true;
+}
+
+function empty() {
+  for (const id of Object.keys(cart)) delete cart[id];
+  store.set('guitarPasalPicks', cart);
+  render();
+  $('#close-cart').focus();
+}
+
+let toastTimer;
+document.querySelectorAll('[data-add]').forEach((button) => button.addEventListener('click', () => {
+  change(button.dataset.add, 1);
+  $('#toast').textContent = `${NAMES[button.dataset.add]} added`;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { $('#toast').textContent = ''; }, 2500);
+}));
+$('#open-cart').addEventListener('click', () => { render(); dialog.showModal(); });
+$('#close-cart').addEventListener('click', () => dialog.close());
+dialog.addEventListener('click', (event) => { if (event.target === dialog) dialog.close(); });
+$('#clear-cart').addEventListener('click', empty);
+$('#checkout').addEventListener('click', () => {
+  empty();
+  $('#cart-empty').hidden = true;
+  $('#cart-done').hidden = false;
+});
+render();
